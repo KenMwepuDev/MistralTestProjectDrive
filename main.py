@@ -3,8 +3,8 @@
 L'utilisateur colle un lien vers un fichier CSV de son Google Drive, puis pose
 ses questions en langage naturel. Le fichier est récupéré via la connexion
 Google Drive de l'utilisateur (connector `google_drive_mcp`), puis analysé avec
-des outils fixes : aucun code arbitraire n'est exécutable par le modèle
-(`Builtins.none()` + `NoSandbox` par défaut).
+des outils fixes : aucun shell, aucun système de fichiers, aucun sous-agent
+(`NoSandbox` par défaut, skills/sous-agents/processus désactivés).
 """
 
 from __future__ import annotations
@@ -328,5 +328,5 @@ agent = agents.Agent(
     ),
     connectors=[agents.connector("google_drive_mcp")],
     tools=[load_csv, describe_columns, preview_rows, filter_rows, aggregate_by_group],
-    builtins=agents.Builtins.none(),
+    builtins=agents.Builtins(skills=False, subagents=False, background_processes=False),
 )

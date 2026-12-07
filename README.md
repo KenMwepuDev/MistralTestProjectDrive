@@ -12,7 +12,7 @@ en langage naturel. Il répond avec des chiffres réels tirés de vos données.
   en mémoire de session (`load_csv`).
 - **Outils fixes** : `describe_columns`, `preview_rows`, `filter_rows`,
   `aggregate_by_group`. Le modèle n'écrit jamais de code : `Builtins.none()`
-  désactive `run_typescript` et les sous-agents, et l'agent n'a pas de sandbox
+  désactive les sous-agents, et l'agent n'a pas de sandbox ; seul `run_typescript`, requis par le connector Drive, orchestre les outils fixes
   (`NoSandbox`). Les outils sont appelés en accès direct (`model_access="direct"`),
   avec des schémas typés.
 - **Mémoire de conversation** : le fichier et l'historique restent attachés à la
